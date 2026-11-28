@@ -4,18 +4,19 @@ import { useCart } from '../context/CartContext'
 import { Link } from 'react-router-dom'
 
 const CartPage = () => {
-  const { cartItems, removeFromCart, totalPrice } = useCart()
+  const { cartItems, removeFromCart, clearCart, totalPrice } = useCart()
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
   const [address, setAddress] = useState('')
 
   const handlePlaceOrder = async () => {
-    if (!address) {
+    if (!address.trim()) {
       setError('Please enter your shipping address')
       return
     }
     try {
+      setError('')
       setLoading(true)
       const userInfo = JSON.parse(localStorage.getItem('userInfo'))
    await API.post(
@@ -29,6 +30,7 @@ const CartPage = () => {
     headers: { Authorization: `Bearer ${userInfo?.token}` }
   }
 )
+      clearCart()
       setSuccess(true)
       setLoading(false)
     } catch (err) {
