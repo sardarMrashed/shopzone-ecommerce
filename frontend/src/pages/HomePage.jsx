@@ -1,49 +1,17 @@
 import { Link } from 'react-router-dom'
-import API from '../api'
-const HomePage = () => {
-  return (
-    <div>
-      {/* Hero Section */}
-      <div className='bg-gradient-to-r from-gray-800 to-gray-600 text-white py-24 px-4 text-center'>
-        <h1 className='text-5xl font-bold mb-4'>Welcome to ShopZone 🛍️</h1>
-        <p className='text-xl mb-8 text-gray-300'>Discover amazing products at great prices</p>
-        <Link to='/products' className='bg-white text-gray-800 px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors duration-300'>
-          Shop Now →
-        </Link>
-      </div>
-
-      {/* Features Section */}
-      <div className='max-w-7xl mx-auto px-4 py-16'>
-        <h2 className='text-3xl font-bold text-center mb-12'>Why Choose Us?</h2>
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
-          <div className='text-center p-8 bg-gray-50 rounded-2xl hover:shadow-lg transition-shadow duration-300'>
-            <div className='text-5xl mb-4'>🚚</div>
-            <h3 className='text-xl font-bold mb-2'>Free Shipping</h3>
-            <p className='text-gray-500'>On all orders over $50</p>
-          </div>
-          <div className='text-center p-8 bg-gray-50 rounded-2xl hover:shadow-lg transition-shadow duration-300'>
-            <div className='text-5xl mb-4'>🔒</div>
-            <h3 className='text-xl font-bold mb-2'>Secure Payment</h3>
-            <p className='text-gray-500'>100% secure transactions</p>
-          </div>
-          <div className='text-center p-8 bg-gray-50 rounded-2xl hover:shadow-lg transition-shadow duration-300'>
-            <div className='text-5xl mb-4'>↩️</div>
-            <h3 className='text-xl font-bold mb-2'>Easy Returns</h3>
-            <p className='text-gray-500'>30 day return policy</p>
-          </div>
-        </div>
-      </div>
-
-      {/* CTA Section */}
-      <div className='bg-gray-800 text-white text-center py-16 px-4'>
-        <h2 className='text-3xl font-bold mb-4'>Ready to Shop?</h2>
-        <p className='text-gray-300 mb-8'>Join thousands of happy customers</p>
-        <Link to='/register' className='bg-white text-gray-800 px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors duration-300'>
-          Get Started →
-        </Link>
-      </div>
-    </div>
-  )
+const categories = [['Electronics','01','Upgrade your setup'],['Shoes','02','Move your way'],['Clothing','03','Make it yours']]
+export default function HomePage() {
+ return <main className="mx-auto max-w-7xl px-5 py-8">
+ <section className="relative overflow-hidden rounded-3xl bg-slate-900 px-7 py-16 text-white md:px-16 md:py-24">
+ <div aria-hidden="true" className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-indigo-500/30 blur-3xl"/>
+ <div className="relative grid items-center gap-10 md:grid-cols-2"><div>
+ <p className="mb-5 text-xs font-bold uppercase tracking-widest text-indigo-300">The everyday collection / ShopZone</p>
+ <h1 className="text-5xl font-black tracking-tight md:text-7xl">Upgrade your everyday.</h1>
+ <p className="my-7 max-w-md text-lg text-slate-300">Discover technology, footwear and lifestyle essentials in one place.</p>
+ <Link to="/products" className="inline-block rounded-xl bg-indigo-600 px-7 py-4 font-bold hover:bg-indigo-500">Explore collection →</Link>
+ </div><div aria-hidden="true" className="flex aspect-square max-h-80 items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-500/30 to-slate-800"><svg viewBox="0 0 240 240" className="w-3/4" fill="none"><circle cx="120" cy="120" r="105" stroke="#818cf8" strokeOpacity=".4"/><path d="M55 130V100a65 65 0 0 1 130 0v30" stroke="#e0e7ff" strokeWidth="16" strokeLinecap="round"/><rect x="36" y="112" width="43" height="76" rx="19" fill="#a5b4fc"/><rect x="161" y="112" width="43" height="76" rx="19" fill="#a5b4fc"/></svg></div></div>
+ </section>
+ <section className="py-14"><p className="text-xs font-bold uppercase tracking-widest text-indigo-700">Find your next favorite</p><h2 className="mb-7 mt-2 text-3xl font-bold tracking-tight">Shop by category</h2><div className="grid gap-4 md:grid-cols-3">{categories.map(([name,number,description])=><Link key={name} to={'/products?category='+encodeURIComponent(name)} className="group rounded-2xl border border-slate-200 bg-white p-7 transition hover:border-indigo-500 hover:shadow-lg"><span className="text-sm font-bold text-indigo-600">{number} / COLLECTION</span><h3 className="mt-12 text-2xl font-bold">{name} →</h3><p className="mt-2 text-slate-500">{description}</p></Link>)}</div></section>
+ <footer className="border-t border-slate-200 py-8 text-sm text-slate-500">ShopZone · Full-stack e-commerce portfolio project</footer>
+ </main>
 }
-
-export default HomePage
