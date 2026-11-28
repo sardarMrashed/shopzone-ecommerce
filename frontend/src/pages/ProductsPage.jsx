@@ -1,5 +1,5 @@
+import { useSearchParams, Link} from 'react-router-dom';
 import { useState, useEffect, useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import API from '../api'
 import { useCart } from '../context/CartContext'
 const money = value => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value)
@@ -37,7 +37,11 @@ export default function ProductsPage(){
  {loading?<p role="status" className="py-16 text-center">Loading collection…</p>:error?<div role="alert" className="rounded-2xl border bg-white p-10 text-center"><p>{error}</p><button onClick={()=>setRetry(v=>v+1)} className="mt-4 rounded-lg bg-indigo-600 px-5 py-3 text-white">Try again</button></div>:<><p aria-live="polite" className="mb-5 text-sm text-slate-500">{filtered.length} products</p>{!filtered.length&&<p className="py-16 text-center">No products match your filters.</p>}<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(p=>{
  const quantity=cartItems.find(i=>i._id===p._id)?.quantity||0
  const unavailable=p.stock<=quantity
- return <article key={p._id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-lg"><div className="aspect-[4/3] bg-slate-100"><img loading="lazy" src={p.image} alt={p.name} className="h-full w-full object-contain" onError={e=>{e.currentTarget.style.visibility='hidden'}}/></div><div className="p-5"><p className="text-xs font-bold uppercase tracking-widest text-indigo-700">{p.category}</p><h2 className="mt-2 text-xl font-bold">{p.name}</h2><p className="my-3 text-sm text-slate-500">{p.description}</p><div className="flex flex-wrap items-center justify-between gap-3"><strong className="text-2xl">{money(p.price)}</strong><button disabled={unavailable} onClick={()=>addToCart(p)} className="rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700">{p.stock<=0?'Out of stock':unavailable?'Stock limit':'Add to bag'}</button></div></div></article>
+ return <article key={p._id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-lg"><div className="aspect-[4/3] bg-slate-100"><img loading="lazy" src={p.image} alt={p.name} className="h-full w-full object-contain" onError={e=>{e.currentTarget.style.visibility='hidden'}}/></div><div className="p-5"><p className="text-xs font-bold uppercase tracking-widest text-indigo-700">{p.category}</p><Link to={`/products/${p._id}`}>
+   <h2 className="mt-2 text-xl font-bold hover:text-indigo-600">
+     {p.name}
+   </h2>
+ </Link><p className="my-3 text-sm text-slate-500">{p.description}</p><div className="flex flex-wrap items-center justify-between gap-3"><strong className="text-2xl">{money(p.price)}</strong><button disabled={unavailable} onClick={()=>addToCart(p)} className="rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700">{p.stock<=0?'Out of stock':unavailable?'Stock limit':'Add to bag'}</button></div></div></article>
  })}</div></>}
  </main>
 }

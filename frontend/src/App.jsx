@@ -6,7 +6,8 @@ import ProductsPage from './pages/ProductsPage'
 import CartPage from './pages/CartPage'
 import ProfilePage from './pages/ProfilePage'
 import Navbar from './components/Navbar'
-
+import ProductDetailsPage from './pages/ProductDetailsPage';
+<Route path="/products/:id" element={<ProductDetailsPage />} />
 function App() {
   return (
     <Router>
@@ -16,6 +17,7 @@ function App() {
         <Route path='/login' element={<LoginPage />} />
         <Route path='/register' element={<RegisterPage />} />
         <Route path='/products' element={<ProductsPage />} />
+        <Route path='/products/:id' element={<ProductDetailsPage />} />
         <Route path='/cart' element={<CartPage />} />
         <Route path='/profile' element={<ProfilePage />} />
       </Routes>
